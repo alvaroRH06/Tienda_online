@@ -1,0 +1,19 @@
+# Maven
+target/
+*.class
+*.jar
+
+# Editores
+.vscode/
+.idea/
+.history/
+
+# Eclipse: workspace (puede contener datos del navegador)
+.metadata/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Compilados
+bin/

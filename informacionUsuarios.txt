@@ -1,0 +1,28 @@
+INFORMACIÓN DE USUARIOS - EL SANTUARIO
+
+=== GESTORES ===
+Usuario: admin
+Contraseña: admin123
+
+=== EMPLEADOS ===
+Usuario: juan_ventas
+Contraseña: pass
+
+Usuario: ana_tasadora
+Contraseña: pass
+
+Usuario: luis_logistica
+Contraseña: pass
+
+=== CLIENTES ===
+Usuario: carlos_gamer
+Contraseña: clave1
+
+Usuario: maria_comic
+Contraseña: clave2
+
+Usuario: pedro_figuras
+Contraseña: clave3
+
+Usuario: ana_pruebas
+Contraseña: clave4

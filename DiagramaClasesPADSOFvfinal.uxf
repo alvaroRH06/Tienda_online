@@ -1,0 +1,1722 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.0.0">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3910</x>
+      <y>1540</y>
+      <w>500</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>Empleado
+--
++ modificarPermisos(e: empleado, roles: List&lt;EnumTipoEmpleado&gt;):void
+ </panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3430</x>
+      <y>1540</y>
+      <w>470</w>
+      <h>280</h>
+    </coordinates>
+    <panel_attributes>Cliente
+--
+-numeroTarjeta: String
+--
++ cambiarContraseña(c: String): boolean
++ retirarIntercambioDeCartera(o: ObjetoIntercambio): boolean
++ añadirCategoriaInteres(c: Categoria): boolean
++ eliminarCategoriaInteres(c: Categoria): boolean
++ añadirProductoCartera(o: ObjetoIntercambio, valorar: boolean): boolean
++ retirarProductoCartera(o: ObjetoIntercambio): boolean
++ recibirNotificaciones(): boolean
++ añadirPedido(Pedido p): boolean
++ revisarYLimpiarCarrito(): boolean
++ publicarIntercambio(objeto: ObjetoIntercambio, desc: String, 
+                                fecha: LocalDate ): Intercambio
++ hacerOferta(intercambio: Intercambio, 
+                                objetos: List&lt;ObjetoIntercambio&gt;): Oferta</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4440</x>
+      <y>1540</y>
+      <w>320</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>Gestor
+--
++ cambiarMiContraseña(String antigua, String nueva): boolean
++ cambiarContraseñaEmpl(Empleado e, String nueva): boolean
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>4040</x>
+      <y>1450</y>
+      <w>30</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>4080</x>
+      <y>1450</y>
+      <w>460</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;440.0;50.0;440.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3720</x>
+      <y>1450</y>
+      <w>310</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>290.0;10.0;290.0;50.0;10.0;50.0;10.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3960</x>
+      <y>1290</y>
+      <w>300</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>/Usuario/
+--
+- usuario: String
+- contraseña: String
+- DNI: String
+- ID: int
+- fechaCreacion: Date
+--
++ borrarNotificacion(n: Notificacion): void
++ crearNotificacion(n: Notificacion): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1810</x>
+      <y>1280</y>
+      <w>330</w>
+      <h>260</h>
+    </coordinates>
+    <panel_attributes>/ProductoTienda/
+--
+- stock: int
+- stockReservado: int
+- valoracionMedia: int
+- ventas: int
+--
++ retirarStock(int stockRetirado): void
++ añadirStock(int nuevoStock): void
++ añadirStockReservado(int nuevoStock): void
++ retirarStockReservado(int stockRetirado): void
++ añadirVentas(int cantidad): void
+- calcularValoracion(): void
++ añadirReseña(Reseña reseña): void
++ eliminarReseña(Reseña reseña): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1730</x>
+      <y>1660</y>
+      <w>160</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>JuegoDeMesa
+--
+- numeroJugadores: int
+- rangoEdad: String</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1900</x>
+      <y>1660</y>
+      <w>150</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>Figura
+--
+- marca: String
+- material: String
+- dimensiones: String</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2060</x>
+      <y>1660</y>
+      <w>150</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>Comic
+--
+- numeroPaginas: int
+- autor: String
+- editorial: String
+- año: int</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1700</x>
+      <y>1840</y>
+      <w>210</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+EnumTipoJuego
+--
++ cartas
++ dados
++ miniaturas
++ tablero</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2020</x>
+      <y>1530</y>
+      <w>140</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;70.0;120.0;70.0;120.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1960</x>
+      <y>1530</y>
+      <w>30</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1790</x>
+      <y>1530</y>
+      <w>180</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>160.0;10.0;160.0;40.0;10.0;40.0;10.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2210</x>
+      <y>460</y>
+      <w>330</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>/Notificacion/
+--
+- ID: int
+- lectura: boolean
+- mensaje: String
+- titulo: String
+- fecha: Date
+--
++ marcarComoLeida(): void
++ marcarComoNoLeida(): void
++ mandarNotificaciones(u: usuario): Notificacion
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3050</x>
+      <y>0</y>
+      <w>460</w>
+      <h>330</h>
+    </coordinates>
+    <panel_attributes>Sistema
+--
++ crearDescuento(nuevoDescuento: Descuento): void
++ cifrarContraseña(contraseña: String): String
++ registrarCliente(usuario: String, contraseña: String, DNI: String): Cliente
++ iniciarSesion(usuario: String, contraseña: String): Usuario
++ darDeAltaEmpleado(usuario: String, contraseña: String, DNI: String, tipo: TipoEmpleado): Empleado
++ eliminarEmpleado(empleado: Empleado): boolean
++ crearCategoria(nombre: String, descripcion: String): Categoria
++ eliminarCategoria(categoria: Categoria): boolean
++ buscarCliente(nombre: String): Cliente</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1500</x>
+      <y>1030</y>
+      <w>320</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>/Producto/
+--
+- precio: float
+- ID: long
+- nombre: String
+- descripcion: String
+- foto: String
+--
++ añadeCategoria(Categoria categoria): void
++ eliminaCategoria(Categoria categoria): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1280</x>
+      <y>1300</y>
+      <w>340</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>ObjetoIntercambio
+--
+- cuantiaTasacionPagada:boolean
+- enOferta: boolean
+- fechaTasacion: LocalDateTime
+_- comisionActual: 7_
+--
++ realizarTasacion(): boolean
++ solicitarTasacion(): boolean
++ marcarEnIntercambio(): void
++ retirarDeIntercambio(): void
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1220</x>
+      <y>1540</y>
+      <w>210</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+EnumEstado
+--
++ Perfecto
++ MuyBueno
++ UsoLigero
++ UsoEvidente
++ MuyUsado
++ Dañado
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>340</x>
+      <y>1310</y>
+      <w>280</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>Oferta
+--
++ calcularPrecioOferta(): double
++ añadeObjeto(ObjetoIntercambio objeto): void
++ eliminaObjeto(ObjetoIntercambio objeto)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>610</x>
+      <y>1320</y>
+      <w>690</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+r2=objetosOfertados
+m2=1..n</panel_attributes>
+    <additional_attributes>10.0;20.0;670.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1410</x>
+      <y>1170</y>
+      <w>240</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>220.0;10.0;220.0;90.0;10.0;90.0;10.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1710</x>
+      <y>1170</y>
+      <w>250</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;90.0;230.0;90.0;230.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2220</x>
+      <y>1660</y>
+      <w>220</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>Pack
+--
+- precioFijado: double
+--
++ añadeProducto(ProductoTienda 
+                 producto): void
++ eliminaProducto(ProductoTienda 
+                 producto): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2130</x>
+      <y>1450</y>
+      <w>210</w>
+      <h>230</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+m2= 1..n</panel_attributes>
+    <additional_attributes>190.0;210.0;190.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1800</x>
+      <y>1740</y>
+      <w>50</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1
+tipo</panel_attributes>
+    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1310</x>
+      <y>1470</y>
+      <w>100</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1</panel_attributes>
+    <additional_attributes>10.0;70.0;10.0;50.0;80.0;50.0;80.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3920</x>
+      <y>1790</y>
+      <w>210</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+EnumTipoEmpleado
+--
++ Ventas
++ Valoracion
++ Pedidos</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>4010</x>
+      <y>1680</y>
+      <w>50</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2050</x>
+      <y>1530</y>
+      <w>240</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;40.0;220.0;40.0;220.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>440</x>
+      <y>1070</y>
+      <w>210</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+EstadoOferta
+--
++ Pendiente
++ Aceptada
++ Rechazada</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>530</x>
+      <y>1470</y>
+      <w>120</w>
+      <h>240</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+ofertaAceptada</panel_attributes>
+    <additional_attributes>10.0;220.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2010</x>
+      <y>1100</y>
+      <w>360</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>Categoria
+--
+- nombre: String
+- descripcion: String
+--
++ añadeSubcategoria(Categoria subcategoria): void
++ eliminaSubcategoria(Categoria subcategoria): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2130</x>
+      <y>1310</y>
+      <w>160</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=0..n
+</panel_attributes>
+    <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2270</x>
+      <y>1290</y>
+      <w>180</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>Reseña
+--
+- puntuacion: int
+- comentario: String
+- fechaComentario: Date
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1330</x>
+      <y>260</y>
+      <w>410</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>/Catalogo/
+--
++ filtrarPorCategoria(c : Categoria): List&lt;Producto&gt;
++ filtrarPorTexto(texto: String): List&lt;Producto&gt;
++ filtrarPorPrecio(min: double, max: double): List&lt;Producto&gt;
++ ordenarPorPrecio(ascendente: boolean): List&lt;Producto&gt;
++ altaProducto(p: Producto)
++ bajaProducto(p: Producto)
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3290</x>
+      <y>650</y>
+      <w>380</w>
+      <h>240</h>
+    </coordinates>
+    <panel_attributes>Pedido
+--
+- id: UUID
+- fechaPedido: LocalDateTime
+- precioPagado: double
+- codigoRecogida: String
+--
++ generarCodigoRecogida(): void
++ actualizarEstadoPedido(nuevo: EnumEstadoPedido): void
+
+
+
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2180</x>
+      <y>770</y>
+      <w>190</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>NotificacionDescuento
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2380</x>
+      <y>770</y>
+      <w>190</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>NotificacionPedido
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1980</x>
+      <y>770</y>
+      <w>190</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>NotificacionIntercambio
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2270</x>
+      <y>670</y>
+      <w>30</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;100.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2390</x>
+      <y>670</y>
+      <w>110</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;70.0;90.0;70.0;90.0;100.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2070</x>
+      <y>670</y>
+      <w>200</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>180.0;10.0;180.0;40.0;10.0;40.0;10.0;100.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2590</x>
+      <y>1320</y>
+      <w>410</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>/Descuento/
+--
+- id: long
+- fechaInicio: Date
+- fechaFin: Date
+--
++ estaActivo(fechaActual: Date): boolean
+/+ calcularRebaja(precioOriginal: double, cantidad: int): double/
++ agregarProducto(p: ProductoTienda): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2460</x>
+      <y>1590</y>
+      <w>300</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>DescuentoXporY
+--
+- X: int
+- Y: int
+--
++ calcularRebaja(precioOriginal: double, 
+				                                      cantidad: int): double</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2520</x>
+      <y>1700</y>
+      <w>340</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>DescuentoFijoPorcentaje
+--
+- valorPorcentajeOFijo: int
+- fijo: boolean
+--
++ calcularRebaja(precioOriginal: double, 
+                                                   cantidad: int): double</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2950</x>
+      <y>1690</y>
+      <w>360</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>DescuentoUmbral
+--
+- dineroUmbral: double
+- valorDescuento: double
+- esPorcentaje: boolean
+--
++ calcularRebaja(precioOriginal: double, 
+                                                 cantidad: int): double</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2830</x>
+      <y>1590</y>
+      <w>280</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>DescuentoXRegalo
+--
++ calcularRebaja(precioOriginal: double, 
+                                 cantidad: int): double
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2270</x>
+      <y>800</y>
+      <w>550</w>
+      <h>540</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1</panel_attributes>
+    <additional_attributes>520.0;520.0;520.0;90.0;10.0;90.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>590</x>
+      <y>800</y>
+      <w>1510</w>
+      <h>530</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1</panel_attributes>
+    <additional_attributes>10.0;510.0;10.0;460.0;770.0;460.0;770.0;120.0;1490.0;120.0;1490.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1680</x>
+      <y>320</y>
+      <w>1460</w>
+      <h>730</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=0..n</panel_attributes>
+    <additional_attributes>1440.0;10.0;1440.0;50.0;280.0;50.0;280.0;460.0;10.0;460.0;10.0;710.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2350</x>
+      <y>320</y>
+      <w>830</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=0..n</panel_attributes>
+    <additional_attributes>810.0;10.0;810.0;110.0;10.0;110.0;10.0;140.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3270</x>
+      <y>320</y>
+      <w>920</w>
+      <h>990</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;120.0;900.0;120.0;900.0;970.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1450</x>
+      <y>1540</y>
+      <w>190</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+EnumEstadoObjtMiCartera
+--
++PendienteValorar
++ValoradoSinIntercambio
++Intercambiandose
++IntercambioAceptado</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1410</x>
+      <y>1470</y>
+      <w>150</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1</panel_attributes>
+    <additional_attributes>120.0;70.0;120.0;50.0;10.0;50.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2180</x>
+      <y>250</y>
+      <w>890</w>
+      <h>870</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=0..n</panel_attributes>
+    <additional_attributes>870.0;10.0;640.0;10.0;640.0;770.0;10.0;770.0;10.0;850.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2000</x>
+      <y>1080</y>
+      <w>920</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= 1</panel_attributes>
+    <additional_attributes>10.0;200.0;10.0;160.0;720.0;160.0;720.0;10.0;900.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3630</x>
+      <y>880</y>
+      <w>290</w>
+      <h>680</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-&gt;
+r1=0..n
+m1=pedidos
+m2=cliente
+r2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0;230.0;60.0;230.0;660.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3240</x>
+      <y>320</y>
+      <w>310</w>
+      <h>350</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+m2=0..n  
+r2=pedidos</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;180.0;240.0;180.0;240.0;330.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3750</x>
+      <y>720</y>
+      <w>160</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+EnumEstadoPedido
+--
++ pagado
++ enPreparacion
++ listo
++ recogido</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2940</x>
+      <y>1450</y>
+      <w>310</w>
+      <h>260</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;100.0;290.0;100.0;290.0;240.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2900</x>
+      <y>1450</y>
+      <w>30</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;140.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2530</x>
+      <y>1450</y>
+      <w>150</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>130.0;10.0;130.0;90.0;10.0;90.0;10.0;140.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2670</x>
+      <y>1450</y>
+      <w>130</w>
+      <h>270</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;90.0;110.0;90.0;110.0;250.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1520</x>
+      <y>130</y>
+      <w>1550</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>1530.0;10.0;10.0;10.0;10.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2470</x>
+      <y>800</y>
+      <w>840</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1= a pedido</panel_attributes>
+    <additional_attributes>820.0;50.0;10.0;50.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2860</x>
+      <y>320</y>
+      <w>370</w>
+      <h>1020</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>350.0;10.0;350.0;180.0;10.0;180.0;10.0;1000.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1810</x>
+      <y>1120</y>
+      <w>220</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..n
+m2=1..n</panel_attributes>
+    <additional_attributes>10.0;10.0;200.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1520</x>
+      <y>560</y>
+      <w>400</w>
+      <h>180</h>
+    </coordinates>
+    <panel_attributes>CatalogoTienda
+--
++ filtrarPorPuntuacion(puntuacion: int): List&lt;Producto&gt;
++ ordenarPorPuntuacion(): List&lt;Producto&gt;
++ ordenarPorComentarios(): List&lt;Producto&gt;
++ ordenarPorVentas(): List&lt;Producto&gt;
++ ordenarPorAlfabetico(ascendente: boolean): List&lt;Producto&gt;
++ cargarStockDesdeFichero(rutaFichero: String): boolean
+- buscarPorNombre(nombre: String): ProductoTienda
+- buscarOCrearCategoria(nombre: String): Categoria</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1090</x>
+      <y>560</y>
+      <w>400</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>CatalogoIntercambio
+--
++ filtrarPorEstado(estado: EnumEstado): List&lt;Producto&gt;
++ ordenarPorEstado(ascendente: boolean): List&lt;Producto&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1570</x>
+      <y>410</y>
+      <w>230</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;100.0;210.0;100.0;210.0;150.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1340</x>
+      <y>410</y>
+      <w>190</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>170.0;10.0;170.0;100.0;10.0;100.0;10.0;150.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1310</x>
+      <y>640</y>
+      <w>50</w>
+      <h>680</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>10.0;660.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1770</x>
+      <y>730</y>
+      <w>230</w>
+      <h>570</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>190.0;550.0;190.0;110.0;10.0;110.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3280</x>
+      <y>1000</y>
+      <w>520</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>Carrito
+--
+_- tiempoReserva: int_
+
+--
++ eliminarProductoCarrito(p: ProductoCarrito): boolean
++ añadirProducto(p: ProductoCarrito): boolean
++ vaciarCarrito(): boolean
++ realizarCompra(c: Cliente,descuentosActivos: List&lt;Descuento&gt; ): Pedido
++ calcularDescuento(d: Descuento): double
++ calcularPrecio(): double
++ cambiarTiempoReservaCarrito(horas: int): boolean
++ calcularTodosLosDescuentos(descuentosSistema: List&lt;Descuento&gt;):double
++ limpiarSiCaducado(): boolean
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2900</x>
+      <y>1020</y>
+      <w>320</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>ProductoCarrito
+--
+- fechaProductoAñadido: DateTime
+- cantidad: int
+
+--
++ getFechaProductoAñadido(): LocalDateTime
++ reservarStock(): boolean
++ calcularTiempoRestante(tiempoLimite: int): int</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3210</x>
+      <y>1070</y>
+      <w>90</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+r2=0..n</panel_attributes>
+    <additional_attributes>70.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3660</x>
+      <y>780</y>
+      <w>110</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>90.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3600</x>
+      <y>1210</y>
+      <w>30</w>
+      <h>350</h>
+    </coordinates>
+    <panel_attributes>lt=-
+</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;330.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4550</x>
+      <y>410</y>
+      <w>400</w>
+      <h>240</h>
+    </coordinates>
+    <panel_attributes>PanelEstadisticas
+--
++ gananciasMensualesTotal(): double
++ recaudacionMensualProductos(): double
++ recaudacionMensualTasaciones(): double
++ rankingProductos(): Map&lt;Producto, int&gt;
++ rankingUsuarios(): Map&lt;Usuario, int&gt;
+
+
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3590</x>
+      <y>570</y>
+      <w>980</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1=0..n</panel_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0;960.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1670</x>
+      <y>640</y>
+      <w>3210</w>
+      <h>1370</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1=0..n</panel_attributes>
+    <additional_attributes>140.0;770.0;10.0;770.0;10.0;1350.0;3190.0;1350.0;3190.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3620</x>
+      <y>640</y>
+      <w>1190</w>
+      <h>1330</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1=0..n</panel_attributes>
+    <additional_attributes>10.0;1180.0;10.0;1310.0;1170.0;1310.0;1170.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3500</x>
+      <y>270</y>
+      <w>1280</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;1260.0;10.0;1260.0;140.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>380</x>
+      <y>1690</y>
+      <w>390</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>IntercambioAceptado
+--
+- fechaHoraCitacion: LocalDateTime
+- completado: boolean
+- observaciones: String
+--
++ intercambioCompletado(): void
++ añadirObservacion(msg: String): void
++ concretarFechaIntercambio(fecha: DateTime): boolean</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>530</x>
+      <y>1190</y>
+      <w>70</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+estado
+</panel_attributes>
+    <additional_attributes>10.0;120.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1130</x>
+      <y>1410</y>
+      <w>170</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+r2=objetoPrincipal</panel_attributes>
+    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>330</x>
+      <y>640</y>
+      <w>4600</w>
+      <h>1500</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1=0..n</panel_attributes>
+    <additional_attributes>50.0;1100.0;20.0;1100.0;20.0;1480.0;4580.0;1480.0;4580.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>360</x>
+      <y>490</y>
+      <w>410</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>/Recomendacion/
+--
+/+ recomendar(c: Cliente): List&lt;Producto&gt;/</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>150</x>
+      <y>750</y>
+      <w>480</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>RecomendacionSimilitud
+--
++ recomendar(c: Cliente): List&lt;Producto&gt;
+- calcularSimilitudCoseno(c1:Cliente,c2:Cliente):double
+- obtenerVectorValoraciones(c:Cliente):Map&lt;UUID, Float&gt;
+- yaComprado(c:Cliente,P:Producto):boolean
+- ordenarResultados(mapa:Map&lt;Producto, Double&gt;):List&lt;Producto&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>690</x>
+      <y>750</y>
+      <w>470</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>RecomendacionAfinidad
+--
++ recomendar(c: Cliente): List&lt;Producto&gt;
+- yaComprado(c:Cliente,p:Producto):Boolean
+- ordenarResultados(mapa: Map&lt;Producto, Double&gt;):List&lt;Producto&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>120</x>
+      <y>140</y>
+      <w>4500</w>
+      <h>2120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>240.0;10.0;10.0;10.0;10.0;2100.0;4480.0;2100.0;4480.0;1570.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>610</x>
+      <y>550</y>
+      <w>330</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;120.0;310.0;120.0;310.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>290</x>
+      <y>550</y>
+      <w>230</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>210.0;10.0;210.0;120.0;10.0;120.0;10.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>360</x>
+      <y>60</y>
+      <w>410</w>
+      <h>190</h>
+    </coordinates>
+    <panel_attributes>GestorRecomendaciones
+--
+_- maxRecomendaciones: int_
+--
++ generarRecomendaciones(c: Cliente): List&lt;Producto&gt;
+- aplicarFiltros(lista: List&lt;Producto&gt;, c: Cliente): List&lt;Producto&gt;
++ cambiarNumRecomendaciones(nuevo: int): boolean
++ añadirEstrategia(r:Recomendacion): void </panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>550</x>
+      <y>240</y>
+      <w>30</w>
+      <h>270</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;250.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>0</x>
+      <y>100</y>
+      <w>3790</w>
+      <h>2220</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>360.0;10.0;10.0;10.0;10.0;2200.0;3770.0;2200.0;3770.0;1720.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>910</x>
+      <y>830</y>
+      <w>1230</w>
+      <h>290</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>1210.0;270.0;1210.0;140.0;10.0;140.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>290</x>
+      <y>870</y>
+      <w>3160</w>
+      <h>1330</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>3140.0;830.0;3090.0;830.0;3090.0;1310.0;10.0;1310.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>760</x>
+      <y>80</y>
+      <w>2310</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>2290.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3210</x>
+      <y>1380</y>
+      <w>210</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;enum&gt;&gt;
+EnumNotificaciones
+--
++ NotificacionesPedidos
++ NotificacionesIntercambios
++ NotificacionesDescuentos</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3410</x>
+      <y>1450</y>
+      <w>180</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n
+preferenciasNotificaciones</panel_attributes>
+    <additional_attributes>10.0;20.0;90.0;20.0;90.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2360</x>
+      <y>1110</y>
+      <w>1200</w>
+      <h>450</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+r1=0..n
+m1=CategoriasDeInteres</panel_attributes>
+    <additional_attributes>10.0;20.0;260.0;20.0;260.0;150.0;1180.0;150.0;1180.0;430.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1180</x>
+      <y>1440</y>
+      <w>2440</w>
+      <h>1050</h>
+    </coordinates>
+    <panel_attributes>lt=-
+r1=0..n
+m1=cartera
+m2=1
+r2=cliente</panel_attributes>
+    <additional_attributes>100.0;20.0;10.0;20.0;10.0;1030.0;2380.0;1030.0;2380.0;380.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>220</x>
+      <y>1420</y>
+      <w>3340</w>
+      <h>940</h>
+    </coordinates>
+    <panel_attributes>lt=-
+r1=1
+m2=1
+r2=ofertor</panel_attributes>
+    <additional_attributes>120.0;20.0;10.0;20.0;10.0;920.0;3280.0;920.0;3280.0;400.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2530</x>
+      <y>560</y>
+      <w>1450</w>
+      <h>880</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n
+r1=notificaciones</panel_attributes>
+    <additional_attributes>10.0;20.0;310.0;20.0;310.0;650.0;610.0;650.0;610.0;750.0;1180.0;750.0;1180.0;860.0;1430.0;860.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2300</x>
+      <y>950</y>
+      <w>350</w>
+      <h>390</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1..n
+m2= 0..1</panel_attributes>
+    <additional_attributes>10.0;10.0;300.0;10.0;300.0;370.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>750</x>
+      <y>1380</y>
+      <w>390</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>Intercambio
+--
+- fechaFin: LocalDate
+- descripcion: String
+_- diasProrroga: 7_
+--
++ añadeOferta(Oferta oferta): void
++ eliminaOferta(Oferta oferta): void
++ cambiarDiasProrroga(int dias): void
++ prorrogarIntercambio(): boolean
++ aceptarOferta(Oferta oferta): void
++ rechazarOferta(Oferta oferta): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2130</x>
+      <y>1430</y>
+      <w>800</w>
+      <h>480</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;320.0;10.0;320.0;460.0;780.0;460.0;780.0;240.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2240</x>
+      <y>1050</y>
+      <w>200</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+subCategoria</panel_attributes>
+    <additional_attributes>10.0;50.0;10.0;20.0;180.0;20.0;180.0;60.0;130.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2140</x>
+      <y>930</y>
+      <w>170</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+ElementoConDescuento</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2160</x>
+      <y>970</y>
+      <w>30</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1990</x>
+      <y>940</y>
+      <w>170</w>
+      <h>360</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>150.0;10.0;10.0;10.0;10.0;340.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>610</x>
+      <y>1430</y>
+      <w>160</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=0..n
+ofertas</panel_attributes>
+    <additional_attributes>140.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>610</x>
+      <y>1400</y>
+      <w>160</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1
+intercambio</panel_attributes>
+    <additional_attributes>140.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>760</x>
+      <y>1580</y>
+      <w>190</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m2=1
+m1=1</panel_attributes>
+    <additional_attributes>10.0;180.0;160.0;180.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1010</x>
+      <y>1580</y>
+      <w>2740</w>
+      <h>650</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;630.0;2710.0;630.0;2710.0;240.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3050</x>
+      <y>880</y>
+      <w>340</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-
+productosComprados
+r2=1..n</panel_attributes>
+    <additional_attributes>320.0;10.0;320.0;70.0;10.0;70.0;10.0;140.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2500</x>
+      <y>670</y>
+      <w>170</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;40.0;150.0;40.0;150.0;100.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2580</x>
+      <y>770</y>
+      <w>220</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>NotificacionCancelacionCarrito
+--
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2670</x>
+      <y>800</y>
+      <w>900</w>
+      <h>220</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1</panel_attributes>
+    <additional_attributes>870.0;200.0;870.0;130.0;270.0;130.0;270.0;30.0;10.0;30.0;10.0;10.0</additional_attributes>
+  </element>
+</diagram>
